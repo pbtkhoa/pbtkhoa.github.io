@@ -173,7 +173,7 @@ export const featuredWork: FeaturedWork[] = [
     years: range('2021', 'now'),
     title: 'Shopware 6 stores and plugins',
     lede: 'Complete online stores, and the extensions they run on.',
-    built: ['Checkout.com payments', 'The Sprinque B2B-credit app', 'A blog plugin and a Node.js SDK for Shopware'],
+    built: ['Custom themes and plugins for each client store', 'Checkout.com payments', 'The Sprinque B2B-credit app', 'A blog plugin and a Node.js SDK for Shopware'],
     note: 'Stores for Egret, Biomex, van Laack, Cityschuh, Roto-store, Kraft, manomama, Brichbag and others.',
     stack: 'Shopware 6, Symfony, Node.js, VueJS, Elasticsearch',
   },
@@ -182,7 +182,7 @@ export const featuredWork: FeaturedWork[] = [
     org: 'Shape & Shift',
     years: range('2021', '2023'),
     title: 'Multi-tenant accounting SaaS',
-    lede: 'Double-entry ledger, invoicing, bank reconciliation, payroll and reporting in one product.',
+    lede: "Shape & Shift's own product: double-entry ledger, invoicing, bank reconciliation, payroll and reporting in one place.",
     built: ['Python Lambdas on AWS', 'Stripe payments and GoCardless bank feeds', 'OCR with AWS Textract, OpenAI features and Twilio SMS'],
     link: { before: 'Live at ', label: 'cybooks', href: 'https://app.cybooks.com.cy/', after: '.' },
     stack: 'Laravel, VueJS, MySQL, AWS, Python',
@@ -222,6 +222,8 @@ export const workGroups: WorkGroup[] = [
     org: 'Shape & Shift',
     years: range('2021', '2023'),
     entries: [
+      { title: 'Accounting SaaS for the company', text: "I built Shape & Shift's own multi-tenant accounting product, from the ledger to payments and bank feeds.", stack: 'Laravel, VueJS, AWS, Python' },
+      { title: 'Shopware plugins and themes for client stores', text: 'Custom themes and plugins for the Shopware 6 stores the company built for its clients.', stack: 'Shopware 6, Symfony, VueJS, Twig' },
       { title: 'Architecture for new client projects', text: 'I designed the front-end, back-end and CI/CD setup for new client projects.', stack: 'PHP, VueJS, Node.js' },
       { title: 'Servers and automated deployments', text: 'I managed the servers and automated CI/CD deployments for client projects.', stack: 'Deployer, Laravel Vapor' },
       { title: 'Elasticsearch search for Shopware', text: 'Custom Elasticsearch search for Shopware 6 stores.', stack: 'Elasticsearch, Shopware 6' },
@@ -267,7 +269,7 @@ export const careerAxis: string[] = ['2016', '2018', '2020', '2022', '2024', 'no
 
 export const career: CareerRow[] = [
   { org: 'Solio', role: 'Software Engineer', years: range('2023', 'now'), start: 7, end: 10, bar: 'Drupal, Symfony, Shopware', tone: 'job' },
-  { org: 'Shape & Shift', role: 'Software Engineer', years: range('2021', '2023'), start: 5, end: 7, bar: 'Shopware 6, Laravel SaaS', tone: 'job' },
+  { org: 'Shape & Shift', role: 'Software Engineer', years: range('2021', '2023'), start: 5, end: 7, bar: 'SaaS, plugins and themes', tone: 'job' },
   { org: 'NFQ', role: 'Frontend Developer', years: range('2019', '2021'), start: 3, end: 5, bar: 'ReactJS, React Native', tone: 'job' },
   { org: 'Rikkeisoft', role: 'Team Lead', years: range('2017', '2019'), start: 1, end: 3, bar: 'Laravel, Node.js, VueJS', tone: 'lead', awards: ['Promising Employee 2017', 'Outstanding Employee 2018'] },
   { org: 'Junoteam', role: 'Software Engineer', years: range('2016', '2017'), start: 0, end: 1, bar: 'WordPress', tone: 'job' },
