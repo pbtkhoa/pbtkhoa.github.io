@@ -30,6 +30,15 @@ export interface Engagement {
 
 export type ArtKey = 'store' | 'ledger' | 'signin' | 'leads' | 'timesheet' | 'trading' | 'pos'
 
+export type StoreKey = 'egret' | 'biomex' | 'vanlaack' | 'cityschuh' | 'roto' | 'kraft' | 'brichbag'
+
+export interface StoreShot {
+  key: StoreKey
+  name: string
+  domain: string
+  href: string
+}
+
 export interface WorkLink {
   before?: string
   label: string
@@ -110,6 +119,16 @@ export const stats: Stat[] = [
   { value: '2016', label: 'shipping production code' },
   { value: '2017', label: 'taking freelance projects on the side' },
   { value: '5', label: 'companies, plus freelance clients' },
+]
+
+export const storeShots: StoreShot[] = [
+  { key: 'egret', name: 'Egret', domain: 'my-egret.com', href: 'https://my-egret.com/' },
+  { key: 'biomex', name: 'Biomex', domain: 'sampleshop.biomex.de', href: 'https://sampleshop.biomex.de/' },
+  { key: 'vanlaack', name: 'van Laack', domain: 'vanlaack.com', href: 'https://www.vanlaack.com/de/' },
+  { key: 'cityschuh', name: 'Cityschuh', domain: 'cityschuh.com', href: 'https://www.cityschuh.com/' },
+  { key: 'roto', name: 'Roto-Store', domain: 'roto-store.de', href: 'https://www.roto-store.de/' },
+  { key: 'kraft', name: 'Kraft', domain: 'kraft-lernen.de', href: 'https://kraft-lernen.de/' },
+  { key: 'brichbag', name: 'Brichbag', domain: 'brichbag.de', href: 'https://www.brichbag.de/' },
 ]
 
 export const clients: string[] = ['van Laack', 'Vorwerk Thermomix', 'GLS Bank', 'Egret', 'Biomex', 'Cityschuh', 'manomama', 'Brichbag', 'Roto-store', 'Kraft']

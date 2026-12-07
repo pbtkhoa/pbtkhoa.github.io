@@ -13,7 +13,7 @@ useSeoMeta({
       <PageHead
         label="Work"
         title="Selected work"
-        text="Stores, SaaS, banking and mobile. The screens are drawings based on the real products, and most client work is under NDA."
+        text="Stores, SaaS, banking and mobile. The stores are screenshots of the live sites. The other screens are drawings based on the real products, because most client work is under NDA."
       />
       <FeaturedWork
         :items="featuredWork"

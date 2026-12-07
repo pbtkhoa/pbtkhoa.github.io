@@ -64,9 +64,13 @@ withDefaults(defineProps<{
       </div>
       <div
         class="relative grid min-h-[240px] min-w-0 place-items-center overflow-clip rounded-3xl bg-panel p-[clamp(22px,3.8vw,60px)] before:absolute before:inset-0 before:bg-[radial-gradient(var(--color-dots)_1.2px,transparent_1.7px)] before:bg-[length:24px_24px] lg:min-h-[clamp(280px,34vw,500px)] lg:rounded-[28px]"
-        aria-hidden="true"
+        :aria-hidden="item.art === 'store' ? undefined : 'true'"
       >
-        <ArtFrame :art="item.art" />
+        <StoreStack v-if="item.art === 'store'" />
+        <ArtFrame
+          v-else
+          :art="item.art"
+        />
       </div>
     </article>
   </div>

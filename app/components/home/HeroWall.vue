@@ -1,14 +1,15 @@
 <script setup lang="ts">
-import { site } from '~/data/site'
-import type { ArtKey } from '~/data/site'
+import { site, storeShots } from '~/data/site'
+import type { ArtKey, StoreKey } from '~/data/site'
+
+type WallKey = Exclude<ArtKey, 'store'> | StoreKey
 
 interface Tile {
-  key: ArtKey
+  key: WallKey
   delay: string
 }
 
-const NAMES: Record<ArtKey, string> = {
-  store: 'Shopware store',
+const DRAWINGS: Record<Exclude<ArtKey, 'store'>, string> = {
   ledger: 'cybooks',
   signin: 'GLS Bank sign-on',
   leads: 'Thermomix leads',
@@ -17,12 +18,12 @@ const NAMES: Record<ArtKey, string> = {
   trading: 'CHIP trading',
 }
 
-const ORDER: ArtKey[][] = [
-  ['store', 'pos', 'ledger', 'signin'],
-  ['leads', 'timesheet', 'store', 'trading'],
-  ['ledger', 'signin', 'pos', 'leads'],
-  ['trading', 'store', 'timesheet', 'ledger'],
-  ['signin', 'leads', 'trading', 'pos'],
+const ORDER: WallKey[][] = [
+  ['egret', 'pos', 'ledger', 'vanlaack'],
+  ['leads', 'biomex', 'timesheet', 'cityschuh'],
+  ['roto', 'signin', 'pos', 'kraft'],
+  ['trading', 'brichbag', 'ledger', 'timesheet'],
+  ['kraft', 'trading', 'biomex', 'leads'],
 ]
 
 const REPEAT = 4
@@ -32,14 +33,23 @@ const TILE_DELAYS = ['[--d:250ms]', '[--d:305ms]', '[--d:360ms]', '[--d:415ms]',
 
 const WORD_DELAYS = ['[--d:100ms]', '[--d:145ms]', '[--d:190ms]', '[--d:235ms]', '[--d:280ms]', '[--d:325ms]', '[--d:370ms]', '[--d:415ms]', '[--d:460ms]', '[--d:505ms]', '[--d:550ms]', '[--d:595ms]', '[--d:640ms]']
 
-const ART_SIZE: Record<'browser' | 'phone', { width: number, height: number }> = {
+const ART_SIZE: Record<'browser' | 'phone' | 'shot', { width: number, height: number }> = {
   browser: { width: 320, height: 180 },
   phone: { width: 180, height: 360 },
+  shot: { width: 640, height: 360 },
 }
 
-const artUrls = Object.fromEntries(
-  (Object.keys(NAMES) as ArtKey[]).map(key => [key, usePublicUrl(`/art/${key}.svg`)]),
-) as Record<ArtKey, string>
+const names: Record<WallKey, string> = {
+  ...DRAWINGS,
+  ...Object.fromEntries(storeShots.map(store => [store.key, store.name])),
+} as Record<WallKey, string>
+
+const sources: Record<WallKey, string> = {
+  ...Object.fromEntries((Object.keys(DRAWINGS) as ArtKey[]).map(key => [key, usePublicUrl(`/art/${key}.svg`)])),
+  ...Object.fromEntries(storeShots.map(store => [store.key, usePublicUrl(`/stores/${store.key}.webp`)])),
+} as Record<WallKey, string>
+
+const sizeOf = (key: WallKey) => ART_SIZE[key === 'pos' ? 'phone' : key in DRAWINGS ? 'browser' : 'shot']
 
 const columns: Tile[][] = ORDER.map((list, column) => Array.from({ length: REPEAT }, () => list).flat().map((key, row) => ({
   key,
@@ -135,15 +145,15 @@ function onLeave() {
                   <span class="size-1.5 rounded-full bg-win-green" />
                 </div>
                 <img
-                  :src="artUrls[tile.key]"
+                  :src="sources[tile.key]"
                   alt=""
                   decoding="async"
-                  :width="ART_SIZE[tile.key === 'pos' ? 'phone' : 'browser'].width"
-                  :height="ART_SIZE[tile.key === 'pos' ? 'phone' : 'browser'].height"
+                  :width="sizeOf(tile.key).width"
+                  :height="sizeOf(tile.key).height"
                   class="block h-auto w-full"
                 >
                 <figcaption class="bg-frame-cap px-[11px] py-2 text-xs/[1.3] font-semibold text-frame-ink">
-                  {{ NAMES[tile.key] }}
+                  {{ names[tile.key] }}
                 </figcaption>
               </figure>
             </div>

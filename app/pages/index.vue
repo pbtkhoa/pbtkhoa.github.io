@@ -35,7 +35,7 @@ useHead({
       <SectionHead
         heading-id="work-title"
         title="Selected work"
-        text="Stores, SaaS, banking and mobile. The screens are drawings based on the real products."
+        text="Stores, SaaS, banking and mobile. The stores are screenshots of the live sites, and the other screens are drawings based on the real products."
       />
       <FeaturedWork :items="featuredWork" />
       <WorkIndex :groups="workGroups" />
