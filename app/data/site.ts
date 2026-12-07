@@ -219,6 +219,15 @@ export const workGroups: WorkGroup[] = [
     ],
   },
   {
+    org: 'Shape & Shift',
+    years: range('2021', '2023'),
+    entries: [
+      { title: 'Architecture for new client projects', text: 'I designed the front-end, back-end and CI/CD setup for new client projects.', stack: 'PHP, VueJS, Node.js' },
+      { title: 'Servers and automated deployments', text: 'I managed the servers and automated CI/CD deployments for client projects.', stack: 'Deployer, Laravel Vapor' },
+      { title: 'Elasticsearch search for Shopware', text: 'Custom Elasticsearch search for Shopware 6 stores.', stack: 'Elasticsearch, Shopware 6' },
+    ],
+  },
+  {
     org: 'NFQ',
     years: range('2019', '2021'),
     entries: [
